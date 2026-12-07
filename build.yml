@@ -16,12 +16,28 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build EBOOT.PBP
-        run: make
+        run: make clean && make
 
-      - name: Upload EBOOT artifact
+      - name: Verify build output
+        run: test -s EBOOT.PBP
+
+      - name: Prepare PSP transfer package
+        run: |
+          mkdir -p package/PSP/GAME/PolypoidGTA
+          cp EBOOT.PBP package/PSP/GAME/PolypoidGTA/EBOOT.PBP
+          cat > package/README.txt <<'EOF'
+          Polypoid GTA for PSP
+
+          Extract the PSP folder to the root of your Memory Stick so the game is at:
+          PSP/GAME/PolypoidGTA/EBOOT.PBP
+
+          Launch it from Game > Memory Stick. Homebrew support may be required by your PSP firmware.
+          EOF
+          cd package && zip -r ../PolypoidGTA-PSP.zip PSP README.txt
+
+      - name: Upload PSP transfer package
         uses: actions/upload-artifact@v4
         with:
-          name: PolypoidGTA-EBOOT
-          path: EBOOT.PBP
+          name: PolypoidGTA-PSP
+          path: PolypoidGTA-PSP.zip
           if-no-files-found: error
-          
