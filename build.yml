@@ -31,7 +31,7 @@ jobs:
           Extract the PSP folder to the root of your Memory Stick so the game is at:
           PSP/GAME/PolypoidGTA/EBOOT.PBP
 
-          Launch it from Game > Memory Stick. Homebrew support may be required by your PSP firmware.
+          Launch it from Game > Memory Stick. Homebrew support may be required.
           EOF
           cd package && zip -r ../PolypoidGTA-PSP.zip PSP README.txt
 
