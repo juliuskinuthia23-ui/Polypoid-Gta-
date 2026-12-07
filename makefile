@@ -1,5 +1,5 @@
 TARGET = PolypoidGTA
-OBJS = main.o
+OBJS = Main.o
 
 INCDIR =
 CFLAGS = -O2 -G0 -Wall -Wextra -fomit-frame-pointer
