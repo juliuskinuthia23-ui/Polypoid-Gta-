@@ -84,7 +84,7 @@ async function restoreVideos() {
   renderVideos(); renderShorts();
 }
 function esc(s) {
-  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function $(id) { return document.getElementById(id); }
 function showError(id, msg) { const el = $(id); if (el) el.textContent = msg || ""; }

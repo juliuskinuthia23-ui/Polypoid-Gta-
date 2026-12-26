@@ -7,23 +7,25 @@
 -- (50 MB, video/*) with its storage policies.
 --
 -- The app's "401 permission denied" was caused by missing table privileges
--- for the `authenticated` role. This script grants them and is safe to re-run.
+-- for the `authenticated` role. This script grants only what the app needs
+-- and is safe to re-run.
+--
+-- uw_users is intentionally limited to column-level INSERT/UPDATE on
+-- (email, username). Coins and the `blocked` flag may only change through
+-- the SECURITY DEFINER RPCs (uw_earn, set_blocked, uw_like), so a user
+-- cannot award themselves coins by calling the REST API directly.
 
-grant select, insert, update, delete on
-  public.uw_users,
-  public.uw_posts,
-  public.uw_videos,
-  public.uw_stories,
-  public.uw_announce,
-  public.uw_reports
-to authenticated;
+grant select on public.uw_users to authenticated;
+grant insert (email, username) on public.uw_users to authenticated;
+grant update (email, username) on public.uw_users to authenticated;
+
+grant select, insert, update, delete on public.uw_posts to authenticated;
+grant select, insert, update, delete on public.uw_videos to authenticated;
+grant select, insert, update, delete on public.uw_stories to authenticated;
+grant select, insert, update, delete on public.uw_announce to authenticated;
+grant select, insert, update, delete on public.uw_reports to authenticated;
 
 grant usage, select on all sequences in schema public to authenticated;
-
-alter default privileges in schema public
-  grant select, insert, update, delete on tables to authenticated;
-alter default privileges in schema public
-  grant usage, select on sequences to authenticated;
 
 -- Make the owner an admin (is_admin() checks uw_admins). Idempotent.
 insert into public.uw_admins (user_id)
@@ -37,3 +39,8 @@ from auth.users where email = 'juliuskinuthia23@gmail.com'
 on conflict (id) do update
   set email = excluded.email,
       username = excluded.username;
+
+-- Auth settings (configured via dashboard / Management API, not by SQL):
+--   Site URL       : https://juliuskinuthia23-ui.github.io/Polypoid-Gta-/
+--   Redirect allow : that URL, its /** variant, and http://localhost:3000/**
+--   Confirm email  : OFF (autoconfirm) so signup logs the user in immediately.
