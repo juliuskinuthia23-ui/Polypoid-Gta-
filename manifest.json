@@ -1,0 +1,68 @@
+{
+  "name": "UW - Unimaginable World",
+  "short_name": "UW World",
+  "description": "UW World - MENU, Shorts, Videos, UW Music, Files, World, JULI AI, Admin, Secure, Cloud Supabase",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#060614",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait",
+  "categories": ["social", "entertainment", "music"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Shorts",
+      "short_name": "Shorts",
+      "description": "Watch UW Shorts",
+      "url": "./index.html#shorts",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Post",
+      "short_name": "Post",
+      "description": "Post a vibe",
+      "url": "./index.html#menu",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "JULI AI",
+      "short_name": "JULI",
+      "description": "Chat with JULI",
+      "url": "./index.html#ai",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "UW World Home"
+    }
+  ]
+}

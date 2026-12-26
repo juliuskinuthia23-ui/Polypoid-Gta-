@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>UW - Unimaginable World</title>
+<meta name="description" content="UW World - Teens World, Shorts, Videos, Music, Slay" />
+<meta name="theme-color" content="#7c3aed" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icon-192.png" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<style>
+  :root{
+    --bg:#060614; --card:rgba(255,255,255,.08); --line:rgba(255,255,255,.14);
+    --purple:#7c3aed; --pink:#db2777; --yellow:#fbbf24; --green:#22c55e; --red:#ef4444;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:#fff;overflow-x:hidden;min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 10% 0%,#7c3aed66,transparent),radial-gradient(500px 300px at 90% 20%,#db277766,transparent);pointer-events:none;z-index:0}
+  header{background:rgba(15,15,40,.92);backdrop-filter:blur(18px);padding:13px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99;border-bottom:1px solid #ffffff22}
+  .logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .coins{background:linear-gradient(90deg,var(--purple),var(--pink));padding:7px 13px;border-radius:30px;font-weight:800;font-size:13px;box-shadow:0 0 22px #db277799}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#0e0e28;position:sticky;top:58px;z-index:98;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{background:#1c1c42;padding:10px 18px;border:1px solid #333;border-radius:24px;color:#ddd;cursor:pointer;white-space:nowrap;font-weight:700}
+  .tabs button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;box-shadow:0 4px 18px #7c3aed88}
+  .tabs button.adminTab{background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;border:none;display:none}
+  .page{display:none;padding:14px;padding-bottom:110px;position:relative;z-index:1;animation:slideUp .35s ease}
+  .page.active{display:block}
+  @keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .card{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 10px 32px rgba(0,0,0,.35)}
+  .glassHero{background:linear-gradient(135deg,#7c3aedee,#db2777ee,#f59e0bee);border:none;position:relative;overflow:hidden}
+  input,textarea,select{width:100%;padding:13px;border-radius:14px;border:1px solid #333;background:#13132e;color:#fff;margin:6px 0;outline:none;font-size:15px}
+  input:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 2px #7c3aed55}
+  .btn{background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b);background-size:200% 100%;color:#fff;border:none;padding:14px;border-radius:14px;width:100%;font-weight:900;cursor:pointer;margin-top:6px}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .btn2{background:#1c1c42;color:#fff;border:1px solid #444;padding:9px 14px;border-radius:12px;cursor:pointer;font-weight:600}
+  .btnDanger{background:var(--red);color:#fff;border:none;padding:9px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .msg{padding:11px;border-radius:16px;margin:7px 0;max-width:86%;word-break:break-word}
+  .me{background:linear-gradient(135deg,#7c3aed,#db2777);margin-left:auto}
+  .ai{background:#1c1c42;border:1px solid #333}
+  #aiBox{height:360px;overflow-y:auto;background:#0c0c22;padding:12px;border-radius:16px}
+  .portal{font-size:42px;text-align:center;cursor:pointer;animation:float 3s infinite}
+  .chip{display:inline-block;background:#1c1c42;padding:6px 12px;border-radius:20px;margin:3px;font-size:13px;cursor:pointer;border:1px solid #333}
+  .story{width:66px;height:66px;border-radius:50%;border:3px solid transparent;background:linear-gradient(#222,#222) padding-box,linear-gradient(135deg,#f59e0b,#db2777,#7c3aed) border-box;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;cursor:pointer}
+  .storyRow{display:flex;gap:12px;overflow-x:auto;padding:10px 0}
+  .pill{display:inline-block;background:#1c1c42;padding:7px 13px;border-radius:20px;font-size:13px;margin:2px;cursor:pointer;border:1px solid #333;font-weight:700}
+  .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+  .secureBadge{background:#16a34a;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:800}
+  .onlineDot{width:10px;height:10px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 8px var(--green)}
+  .shortsContainer{height:72vh;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:22px;background:#000;scrollbar-width:none;touch-action:pan-x pinch-zoom}
+  .shortSlide{height:72vh;scroll-snap-align:start;position:relative;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .shortSlide video{width:100%;height:100%;object-fit:cover}
+  video{object-fit:cover}
+  .error{color:#ff6b6b;font-size:13px;min-height:18px}
+  .success{color:#22c55e;font-size:13px}
+</style>
+</head>
+<body>
+
+
+<!-- AUTH -->
+<div id="authScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;z-index:1">
+  <div style="background:rgba(255,255,255,.08);backdrop-filter:blur(20px);width:100%;max-width:380px;border-radius:26px;padding:24px;border:1px solid rgba(255,255,255,.18)">
+    <div style="text-align:center;font-size:56px;animation:float 3s infinite">🌍</div>
+    <h1 style="text-align:center;font-size:30px;font-weight:900;background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent">UW WORLD</h1>
+    <p style="text-align:center;margin:6px 0"><span class="secureBadge">🔒 SECURE • CLOUD ONLINE ☁️</span></p>
+    <p style="text-align:center;opacity:.85;font-size:13px;margin:6px 0 14px">Teens World • Shorts • Videos • Music • Slay 🔥<br><small><span class="onlineDot"></span> Online • 🇰🇪 Nairobi • ☁️ Supabase</small></p>
+
+
+    <div id="signupForm">
+      <input id="suName" placeholder="Username - e.g. juliz._ke" maxlength="20" autocomplete="username" />
+      <input id="suEmail" type="email" placeholder="Email" autocomplete="email" />
+      <input id="suPass" type="password" placeholder="Password (8+ chars)" autocomplete="new-password" />
+      <p id="passStrength" style="font-size:12px"></p>
+      <input id="suPhone" placeholder="Phone (optional)" inputmode="tel" />
+      <label style="font-size:12px;display:flex;gap:6px;align-items:center;margin:8px 0"><input type="checkbox" id="agreeRules" style="width:18px" /> I agree to UW Rules ✅</label>
+      <p id="signupError" class="error"></p>
+      <button class="btn" id="signupBtn">🔥 JOIN UW WORLD</button>
+      <p style="text-align:center;font-size:13px;margin-top:12px">Already in UW? <b id="toLoginLink" style="color:#fbbf24;cursor:pointer">Login</b></p>
+    </div>
+
+
+    <div id="loginForm" style="display:none">
+      <input id="liEmail" type="email" placeholder="Email" autocomplete="email" />
+      <input id="liPass" type="password" placeholder="Password" autocomplete="current-password" />
+      <p id="authError" class="error"></p>
+      <button class="btn" id="loginBtn">🚀 LOGIN TO UW</button>
+      <p style="text-align:center;font-size:13px;margin-top:12px">New here? <b id="toSignupLink" style="color:#fbbf24;cursor:pointer">Join UW</b></p>
+    </div>
+    <p style="text-align:center;font-size:11px;opacity:.5;margin-top:10px">☁️ Supabase Connected • 🔒 Secure Login</p>
+  </div>
+</div>
+
+
+<!-- MAIN APP -->
+<div id="mainApp" style="display:none">
+  <header>
+    <div class="logo">🌍 UW WORLD</div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <span style="font-size:11px;background:#22c55e;color:#fff;padding:4px 8px;border-radius:20px;font-weight:800">● ONLINE</span>
+      <div class="coins" id="coinDisplay">💰 500 Coins</div>
+    </div>
+  </header>
+
+
+  <nav class="tabs" id="mainTabs">
+    <button data-tab="menu" class="active">🍔 MENU</button>
+    <button data-tab="shorts">▶️ SHORTS</button>
+    <button data-tab="videos">🎬 Videos</button>
+    <button data-tab="uwmusic">🎵 UW Music</button>
+    <button data-tab="files">📁 Files</button>
+    <button data-tab="world">🌍 World</button>
+    <button data-tab="ai">🧠 JULI AI</button>
+    <button data-tab="profile">👤 Profile</button>
+    <button data-tab="rules">📜 Rules</button>
+    <button id="adminTabBtn" data-tab="admin" class="adminTab">👑 ADMIN</button>
+  </nav>
+
+
+  <!-- MENU -->
+  <main id="menu" class="page active">
+    <div class="card glassHero">
+      <h2 id="menuGreet">Wassup Boss 🔥</h2>
+      <p id="menuSub" style="font-size:13px">What vibe today?</p>
+      <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+        <span class="pill" style="background:#0006;border:none" data-filter="all">🔥 For You</span>
+        <span class="pill" style="background:#0006;border:none" data-tab-link="shorts">▶️ Shorts</span>
+        <span class="pill" style="background:#0006;border:none" data-tab-link="videos">🎬 Videos</span>
+        <span class="pill" style="background:#0006;border:none" data-filter="trending">📈 Trending</span>
+      </div>
+      <button class="btn2" style="background:#0006;margin-top:10px;width:100%" id="claimDailyBtn">🎁 Claim Daily +100</button>
+    </div>
+    <div id="blockedBanner" style="display:none" class="card"></div>
+    <div id="securityBanner" class="card" style="display:none"></div>
+    <div id="announceBanner" class="card" style="display:none"></div>
+    <div class="card"><h3>📸 Stories</h3><div class="storyRow" id="storyRow"></div><div style="display:flex;gap:6px"><input id="storyInput" placeholder="Add your story..." maxlength="80" /><button class="btn2" style="width:70px" id="addStoryBtn">+ Story</button></div></div>
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center"><div class="avatar" id="myAvatar">J</div><div><b id="myNameLabel">You</b></div></div>
+      <textarea id="postInput" placeholder="What's the vibe? (Saves to Cloud ☁️)" maxlength="500"></textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="chip" data-mood="🔥 Fire">🔥 Fire</span><span class="chip" data-mood="😂 Funny">😂 Funny</span><span class="chip" data-mood="🎵 Music">🎵 Music</span>
+      </div>
+      <p style="font-size:12px">Mood: <span id="moodLabel">🔥 Fire</span></p>
+      <button class="btn" id="postBtn">🚀 POST TO MENU + Cloud</button>
+    </div>
+    <div id="trendingBox"></div><div id="challengeBox"></div><div id="pollBox"></div><div id="leaderBox"></div>
+    <h3>🍔 MENU Feed • Cloud + Local</h3><div id="feedList"></div>
+  </main>
+
+
+  <!-- SHORTS -->
+  <section id="shorts" class="page">
+    <div class="card glassHero" style="margin-bottom:10px"><h3>▶️ UW SHORTS</h3><p style="font-size:13px">Swipe UP / DOWN • Double-tap to Like • Cloud ☁️</p></div>
+    <div class="card" style="padding:10px">
+      <div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0">
+        <button class="btn2" data-shorts-filter="all">All</button><button class="btn2" data-shorts-filter="trending">🔥 Trending</button><button class="btn2" data-shorts-filter="dance">💃 Dance</button><button class="btn2" data-shorts-filter="music">🎵 Music</button><button class="btn2" data-shorts-filter="funny">😂 Funny</button><button class="btn2" data-shorts-filter="mine">My Shorts</button>
+      </div>
+      <div class="shortsContainer" id="shortsContainer"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px"><button class="btn2" id="prevShortBtn">⬆️ Prev</button><span style="font-size:12px;opacity:.7;padding:10px" id="shortsCounter">1 / 3</span><button class="btn2" id="nextShortBtn">⬇️ Next</button></div>
+    </div>
+    <div class="card"><h3>🎨 Filter + 🎵 Music</h3><div id="filterPicker"></div><div id="musicPicker" style="margin-top:10px"></div><p id="selectedStyle" style="font-size:13px;color:#fbbf24;margin-top:8px"></p><button class="btn" id="applyStyleBtn">✅ Use This Style For My Next Video</button></div>
+  </section>
+
+
+  <!-- VIDEOS -->
+  <section id="videos" class="page">
+    <div class="card glassHero"><h3>🎬 UW Videos • Cloud ☁️</h3><p>Upload • Watch • Earn +25</p></div>
+    <div class="card" style="border:2px solid #db2777">
+      <h3>📤 Upload Video / Short</h3>
+      <div id="videoDropZone" style="border:2px dashed #db2777;border-radius:16px;padding:20px;text-align:center;cursor:pointer;background:#1c1c42"><div style="font-size:40px">🎬</div><p><b>Tap to Choose Video</b></p><p style="font-size:12px;opacity:.7">MP4 • Max 50MB • Vertical = Short</p><p id="videoFileName" style="color:#fbbf24;font-size:13px"></p></div>
+      <input type="file" id="videoInput" accept="video/mp4,video/mov,video/webm,video/*" style="display:none" />
+      <video id="videoPreview" controls playsinline preload="metadata" style="width:100%;border-radius:14px;margin-top:10px;display:none;max-height:320px;background:#000"></video>
+      <div style="margin-top:10px"><p style="font-size:13px;font-weight:800">🎨 Preview Filter:</p><div id="uploadFilterPicker" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      <input id="videoTitleInput" placeholder="Title - e.g. My Dance 🔥" maxlength="60" />
+      <textarea id="videoDescInput" placeholder="Description + Hashtags" maxlength="200"></textarea>
+      <select id="videoCategoryInput"><option value="🔥 Fire">🔥 Fire</option><option value="💃 Dance">💃 Dance</option><option value="🎵 Music">🎵 Music</option><option value="😂 Funny">😂 Funny</option><option value="⚽ Sports">⚽ Sports</option><option value="🏫 School">🏫 School</option></select>
+      <div id="uploadProgress" style="display:none;margin:8px 0"><div style="background:#222;height:12px;border-radius:10px;overflow:hidden"><div id="uploadBar" style="width:0%;background:linear-gradient(90deg,#7c3aed,#db2777);height:12px"></div></div><p id="uploadText" style="font-size:12px">Uploading...</p></div>
+      <button class="btn" id="uploadVideoBtn">🚀 POST VIDEO +25 Coins + Cloud</button>
+    </div>
+    <div class="card"><h3>🔍 Search Videos</h3><input id="videoSearch" placeholder="Search..." /></div><div id="videoList"></div>
+  </section>
+
+
+  <!-- MUSIC -->
+  <section id="uwmusic" class="page">
+    <div class="card glassHero"><h3>🎵 UW Music</h3><p id="nowPlaying">No song playing</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn2" style="background:#0006" data-song="Gengetone Hype">▶️ Gengetone</button><button class="btn2" style="background:#0006" data-song="Amapiano Vibes">▶️ Amapiano</button><button class="btn2" style="background:#0006" data-song="Afrobeat">▶️ Afrobeat</button></div></div><div id="musicList"></div>
+  </section>
+
+
+  <!-- FILES -->
+  <section id="files" class="page"><div class="card"><h3>📁 UW Files</h3><p style="font-size:12px;opacity:.7">Files stay on this device only.</p><input type="file" id="fileInput" /><input id="fileNameInput" placeholder="App / File Name" /><textarea id="fileDescInput" placeholder="Description"></textarea><button class="btn" id="uploadFileBtn">📤 Upload</button></div><div id="fileList"></div></section>
+
+
+  <!-- WORLD -->
+  <section id="world" class="page">
+    <div class="card glassHero"><h3>🌍 World</h3><p>Island: <span id="islandInfo"></span></p><p>Quest: <span id="questInfo"></span></p><button class="btn" style="background:#0006" id="questBtn">🎮 Get Quest +150</button></div>
+    <div class="grid">
+      <div class="card portal" data-portal="Candy Land">🍬<br /><small>Candy Land</small></div>
+      <div class="card portal" data-portal="Neon Nairobi">🌃<br /><small>Neon Nairobi</small></div>
+      <div class="card portal" data-portal="Space">🚀<br /><small>Space</small></div>
+      <div class="card portal" data-portal="Dream">💭<br /><small>Dream</small></div>
+    </div>
+  </section>
+
+
+  <!-- AI -->
+  <section id="ai" class="page">
+    <div class="card glassHero"><h3>🧠 JULI AI</h3><p style="font-size:13px">Ask for a post, music, a quest or Shorts!</p><div style="margin:10px 0"><span class="chip" style="background:#0006" data-quick="JULI post Hello UW 🔥">Post</span><span class="chip" style="background:#0006" data-quick="JULI play Gengetone">Play Music</span><span class="chip" style="background:#0006" data-quick="JULI give me a quest">Quest</span><span class="chip" style="background:#0006" data-quick="JULI show me shorts">Shorts</span></div></div>
+    <div class="card"><div id="aiBox"></div><p id="aiTyping" style="display:none">JULI thinking... 🧠✨</p><div style="display:flex;gap:6px"><input id="aiInput" placeholder="Ask JULI..." /><button class="btn2" style="width:80px" id="sendAiBtn">Send</button></div></div>
+  </section>
+
+
+  <!-- PROFILE -->
+  <section id="profile" class="page">
+    <div class="card glassHero"><div style="display:flex;gap:12px;align-items:center"><div class="avatar" style="width:60px;height:60px;font-size:26px" id="profileAvatar">J</div><div><h3 id="profileName">Profile</h3><p id="profileSub">Level 1</p><p style="font-size:12px;opacity:.9">☁️ Cloud Synced • Supabase</p></div></div><div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><span class="pill" style="background:#0006;border:none" id="statPosts">0 Posts</span><span class="pill" style="background:#0006;border:none" id="statCoins">500 Coins</span><span class="pill" style="background:#0006;border:none" id="statStreak">1 Day 🔥</span><span class="pill" style="background:#0006;border:none" id="statLevel">Lv 1</span></div></div>
+    <div class="card"><h3>🔒 Security • Cloud</h3><p id="securityInfo"></p><input id="oldPassInput" type="password" placeholder="Old Password" /><input id="newPassInput" type="password" placeholder="New Password" /><button class="btn" id="changePassBtn">🔒 Change Password</button><button class="btn2" id="logoutAllBtn" style="width:100%;margin-top:6px">🚪 Logout All Devices</button></div>
+    <div class="card"><input id="nameInput" placeholder="Username" /><button class="btn" id="saveNameBtn">Save Username</button><p id="profileInfo"></p><p style="font-size:12px">Logged in: <span id="loggedEmail"></span></p><p id="myWarnings"></p><button class="btn2" id="claim100Btn" style="width:100%;margin-top:8px">🎁 Claim +100</button><button class="btn2" id="logoutBtn" style="width:100%;margin-top:8px">🚪 Logout</button></div>
+    <div class="card"><h3>🏆 Stats</h3><p id="vibeStats"></p></div>
+  </section>
+
+
+  <!-- RULES -->
+  <section id="rules" class="page"><div class="card glassHero"><h2>📜 UW Rules</h2><p>Breaking = Warn → Block → Remove. Admin final 👑</p></div><div id="rulesList"></div><div class="card"><button class="btn" id="agreeRulesBtn">I Agree ✅</button></div></section>
+
+
+  <!-- ADMIN -->
+  <section id="admin" class="page">
+    <div class="card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);border:none"><h2>👑 ADMIN PANEL • Cloud</h2><p>Welcome Boss Juliz 👑 • Supabase ONLINE ☁️</p><p id="adminStats"></p></div>
+    <div class="card"><h3>🔍 Search Users</h3><input id="adminSearch" placeholder="Search..." /></div>
+    <div class="card"><h3>📢 Announcement • Saves to Cloud</h3><textarea id="adminAnnounceInput" placeholder="Announcement..."></textarea><button class="btn" id="announceBtn">📢 Send To All + Cloud</button><p id="currentAnnouncement"></p></div>
+    <div class="card"><h3>👥 All Users (<span id="userCount">0</span>)</h3><div id="adminUserList"></div></div>
+    <div class="card"><h3>🚨 Reports</h3><div id="adminReports"></div><button class="btn2" id="clearReportsBtn">Clear</button></div>
+    <div class="card"><h3>🛡️ Logs</h3><div id="adminSecurityLogs"></div></div>
+    <div class="card"><h3>⚙️ Actions</h3><button class="btn2" id="exportUsersBtn">📥 Export</button> <button class="btn2" id="refillCoinsBtn">💰 Refill MY ∞</button></div>
+  </section>
+</div>
+
+
+<!-- MODERN: defer = never undefined, app.js loads after HTML -->
+<script src="./app.js" defer></script>
+</body>
+</html>
